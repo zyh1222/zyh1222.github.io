@@ -50,12 +50,12 @@ My research focuses on <span class="keyword">LLM-driven intelligent visual analy
 
 <div id="publications" class="section-title-row home-section-heading">
   <h3>📖 Publications</h3>
-  
-  <!-- <div class="publication-toggle" role="group" aria-label="Publication display mode">
+
+  <div class="publication-toggle" role="group" aria-label="Publication display mode">
     <button type="button" class="active" data-publication-mode="selected" aria-pressed="true">Selected</button>
     <button type="button" data-publication-mode="full" aria-pressed="false">Full</button>
-  </div> -->
- 
+  </div>
+
 </div>
   <p style="font-size:12px">* denoted equal contribution</p>
 
@@ -67,6 +67,37 @@ My research focuses on <span class="keyword">LLM-driven intelligent visual analy
     </div>
   {% endfor %}
 </div>
+
+<script>
+(function () {
+  var toggle = document.querySelector('.publication-toggle');
+  if (!toggle) return;
+
+  var buttons = toggle.querySelectorAll('[data-publication-mode]');
+  var publications = document.querySelectorAll('[data-home-publication]');
+
+  function setPublicationMode(mode) {
+    publications.forEach(function (publication) {
+      var isSelected = publication.getAttribute('data-highlight') === 'true';
+      publication.hidden = mode === 'selected' && !isSelected;
+    });
+
+    buttons.forEach(function (button) {
+      var active = button.getAttribute('data-publication-mode') === mode;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      setPublicationMode(button.getAttribute('data-publication-mode'));
+    });
+  });
+
+  setPublicationMode('selected');
+})();
+</script>
 
 <div id="award" class="section-title-row home-section-heading">
   <h3>🏆 Award</h3>
