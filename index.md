@@ -57,7 +57,7 @@ My research focuses on <span class="keyword">LLM-driven intelligent visual analy
   </div>
 
 </div>
-  <p style="font-size:12px">* denoted equal contribution</p>
+  <p style="font-size:12px">* Equal contribution. # Corresponding author.</p>
 
 <div class="featured-publications">
   {% assign sorted_publications = site.publications | sort: "path" | reverse %}
